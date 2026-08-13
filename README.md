@@ -171,13 +171,3 @@ SELECT * FROM parking_records;
 ```
 
 ---
-
-## 💡 Key Design Highlights & Interview Q&A
-
-| Question | Answer |
-|---|---|
-| **Why use an abstract class for `Vehicle`?** | `Vehicle` encapsulates common state (`vehicleNumber`, `entryTime`) while enforcing contract method `getFeeStrategy()` implemented by specific subclasses (`Bike`, `Car`, `Truck`). |
-| **Why use the Strategy Pattern for fee calculation?** | Keeps fee calculation logic extensible and decoupled from model classes, adhering to the Open/Closed Principle. New vehicle types or pricing rules can be added without modifying existing logic. |
-| **Why `PreparedStatement` over `Statement`?** | Prevents SQL Injection attacks and provides performance gains via query execution plan caching. |
-| **What is try-with-resources?** | Automatically closes resources (`Connection`, `PreparedStatement`, `ResultSet`) upon exiting the try block to prevent memory and connection leaks. |
-| **How does `Duration.between()` work?** | Calculates exact time elapsed between entry `LocalDateTime` and exit `LocalDateTime`, from which `.toMinutes()` is extracted. |
