@@ -1,173 +1,344 @@
 # 🚗 Smart Parking Lot Management System
 
-A Java-based multi-level parking lot management application demonstrating core Object-Oriented Programming (OOP) principles, the **Strategy Design Pattern**, **Java DateTime API**, and **JDBC with PostgreSQL**.
+A Java-based parking lot management application that helps manage parking slots, vehicles, parking sessions, and parking fees.
+
+The application provides a simple console interface and uses PostgreSQL to store parking and vehicle-related information.
 
 ---
 
-## 🏗️ Architecture & Project Structure
+## ✨ Features
 
-```
+* Park different types of vehicles
+* Assign available parking slots
+* View current parking slot status
+* Remove vehicles from the parking lot
+* Calculate parking fees
+* Store parking records in PostgreSQL
+* Handle situations when parking slots are unavailable
+* Simple interactive console menu
+
+---
+
+## 🛠️ Technologies Used
+
+* **Java 17+**
+* **Maven**
+* **PostgreSQL**
+* **JDBC**
+* **Java Date/Time API**
+* **Object-Oriented Programming**
+
+---
+
+## 📂 Project Structure
+
+```text id="v4j3tq"
 smart-parking/
-├── pom.xml                                  ← Maven dependencies (PostgreSQL JDBC driver)
-├── schema.sql                               ← Database DDL and initial slot seeding
-├── README.md                                ← Setup and manual testing guide
+├── pom.xml
+├── schema.sql
+├── README.md
 └── src/main/java/com/smartparking/
     ├── model/
-    │   ├── Vehicle.java                     ← Abstract base class
-    │   ├── Bike.java                        ← Vehicle subclass (Bike)
-    │   ├── Car.java                         ← Vehicle subclass (Car)
-    │   ├── Truck.java                       ← Vehicle subclass (Truck)
-    │   ├── ParkingRecord.java               ← DTO for parking sessions
-    │   ├── VehicleType.java                 ← Enum (BIKE, CAR, TRUCK)
-    │   └── SlotStatus.java                  ← Enum (EMPTY, OCCUPIED)
+    │   ├── Vehicle.java
+    │   ├── Bike.java
+    │   ├── Car.java
+    │   ├── Truck.java
+    │   ├── ParkingRecord.java
+    │   ├── VehicleType.java
+    │   └── SlotStatus.java
     ├── strategy/
-    │   ├── FeeStrategy.java                 ← Strategy interface
-    │   ├── BikeFeeStrategy.java             ← Bike rate: 30m free, then Rs 10/hr
-    │   ├── CarFeeStrategy.java              ← Car rate: 30m free, then Rs 20/hr
-    │   └── TruckFeeStrategy.java            ← Truck rate: 30m free, then Rs 40/hr
+    │   ├── FeeStrategy.java
+    │   ├── BikeFeeStrategy.java
+    │   ├── CarFeeStrategy.java
+    │   └── TruckFeeStrategy.java
     ├── exception/
-    │   └── ParkingFullException.java        ← Custom exception for full slots
+    │   └── ParkingFullException.java
     ├── db/
-    │   └── DBConnection.java                ← JDBC Connection factory
+    │   └── DBConnection.java
     ├── dao/
-    │   └── ParkingDAO.java                  ← Data Access Object (PreparedStatement & CRUD)
+    │   └── ParkingDAO.java
     ├── service/
-    │   └── ParkingService.java              ← Core business logic
-    └── Main.java                            ← Interactive CLI Menu
+    │   └── ParkingService.java
+    └── Main.java
+```
+
+### Main Components
+
+**Model**
+Contains the classes used to represent vehicles, parking records, and parking statuses.
+
+**Service**
+Handles the main parking operations and application logic.
+
+**DAO**
+Handles communication with the PostgreSQL database.
+
+**Strategy**
+Contains the fee calculation logic for different vehicle types.
+
+**Exception**
+Contains custom application exceptions.
+
+**DB**
+Manages the database connection.
+
+**Main**
+Provides the console-based user interface.
+
+---
+
+## 🗄️ Database
+
+The application uses PostgreSQL to store parking information.
+
+The database contains tables for:
+
+* Parking slots
+* Parking records
+
+The database setup is available in:
+
+```text id="7q6k4x"
+schema.sql
 ```
 
 ---
 
 ## 🛠️ Requirements
 
-- **Java JDK 17** or higher
-- **Apache Maven 3.8+**
-- **PostgreSQL 12+**
+Before running the project, make sure you have:
+
+* Java JDK 17 or higher
+* Apache Maven 3.8+
+* PostgreSQL 12 or higher
 
 ---
 
-## 🐘 Step 1: PostgreSQL Setup
+## 🚀 How to Run
 
-### 1. Start PostgreSQL Server
-Ensure your PostgreSQL service is running on your machine (default port: `5432`).
+### 1. Create the Database
 
-### 2. Create Database
-Open your terminal / command prompt or `pgAdmin` and execute:
+Make sure PostgreSQL is installed and running.
 
-```sql
+Create the database:
+
+```sql id="9h5qxm"
 CREATE DATABASE smart_parking;
 ```
 
-If using `psql` shell:
-```bash
-psql -U postgres
-# Password: enter your postgres user password
-CREATE DATABASE smart_parking;
-\q
-```
+---
 
-### 3. Apply SQL Schema
-Run the provided `schema.sql` script to create tables (`parking_slots`, `parking_records`) and insert initial slot data:
+### 2. Apply the Database Schema
 
-**Command line:**
-```bash
+Run the provided SQL file:
+
+```bash id="g0p3xz"
 psql -U postgres -d smart_parking -f schema.sql
 ```
 
-**pgAdmin / GUI:**
-- Open `smart_parking` database in pgAdmin.
-- Open **Query Tool**.
-- Copy and paste the contents of [schema.sql](file:///c:/Users/bhask/Desktop/smart-parking/schema.sql) and press **Run (F5)**.
+You can also open `schema.sql` in pgAdmin and execute it using the Query Tool.
 
 ---
 
-## 🔑 Step 2: Configure Database Credentials
+### 3. Configure Database Connection
 
-The default connection details in [DBConnection.java](file:///c:/Users/bhask/Desktop/smart-parking/src/main/java/com/smartparking/db/DBConnection.java) are:
-- **URL**: `jdbc:postgresql://localhost:5432/smart_parking`
-- **User**: `postgres`
-- **Password**: `postgres`
+The application connects to:
 
-### Option A: Edit Code (Quickest)
-If your PostgreSQL password is non-default, update lines 8–10 in `src/main/java/com/smartparking/db/DBConnection.java`:
-```java
-private static final String DEFAULT_URL = "jdbc:postgresql://localhost:5432/smart_parking";
+```text id="3kqf7c"
+jdbc:postgresql://localhost:5432/smart_parking
+```
+
+The default database user is:
+
+```text id="z3g2au"
+postgres
+```
+
+If your PostgreSQL username or password is different, update the database configuration in:
+
+```text id="0b6j7s"
+src/main/java/com/smartparking/db/DBConnection.java
+```
+
+Example:
+
+```java id="8zj1sm"
+private static final String DEFAULT_URL =
+        "jdbc:postgresql://localhost:5432/smart_parking";
+
 private static final String DEFAULT_USER = "postgres";
-private static final String DEFAULT_PASSWORD = "YOUR_POSTGRES_PASSWORD";
-```
 
-### Option B: Set Environment Variables
-Or pass custom credentials without modifying code:
-```bash
-# Windows PowerShell
-$env:DB_URL="jdbc:postgresql://localhost:5432/smart_parking"
-$env:DB_USER="postgres"
-$env:DB_PASSWORD="your_password"
-
-# Linux / Mac
-export DB_URL="jdbc:postgresql://localhost:5432/smart_parking"
-export DB_USER="postgres"
-export DB_PASSWORD="your_password"
+private static final String DEFAULT_PASSWORD =
+        "YOUR_POSTGRES_PASSWORD";
 ```
 
 ---
 
-## ⚙️ Step 3: Build the Application
+### 4. Build the Project
 
-Navigate to the project root directory (`c:\Users\bhask\Desktop\smart-parking`) and run Maven compile:
+From the project root directory, run:
 
-```bash
+```bash id="8w8x1b"
 mvn clean compile
 ```
 
 ---
 
-## 🚀 Step 4: Run the Application
+### 5. Run the Application
 
-Execute the application via Maven:
+Run the application using:
 
-```bash
+```bash id="y0v6rj"
 mvn exec:java
+```
+
+You can also run the `Main` class directly from your Java IDE.
+
+---
+
+## 📋 Application Flow
+
+The application provides a console menu for common parking operations.
+
+A typical flow is:
+
+```text id="x2h8lc"
+1. Park Vehicle
+2. Exit Vehicle
+3. View Parking Slot Status
+4. Exit
+```
+
+The exact menu options may vary depending on the current version of the application.
+
+---
+
+## 🚘 Supported Vehicles
+
+The application currently supports:
+
+| Vehicle | Description   |
+| ------- | ------------- |
+| Bike    | Two-wheeler   |
+| Car     | Four-wheeler  |
+| Truck   | Large vehicle |
+
+Different vehicle types can have different parking charges.
+
+---
+
+## 💰 Parking Fees
+
+The application calculates parking fees based on:
+
+* Vehicle type
+* Parking duration
+* Applicable free parking time
+* Vehicle-specific hourly charges
+
+For example, the current configuration provides a short free period before hourly charges are applied.
+
+The exact rates can be adjusted in the fee calculation classes.
+
+---
+
+## 🧪 Basic Testing
+
+You can test the application using the following flow.
+
+### Test 1: Park a Vehicle
+
+1. Start the application.
+2. Select **Park Vehicle**.
+3. Select a vehicle type.
+4. Enter the vehicle number.
+5. Confirm the parking operation.
+6. Check the assigned slot.
+
+Expected result:
+
+```text
+Vehicle parked successfully.
 ```
 
 ---
 
-## 🧪 Step 5: Manual Testing Guide
+### Test 2: View Parking Status
 
-Follow these manual testing scenarios in the CLI menu:
+After parking a vehicle, select:
 
-### Scenario 1: Park Vehicles
-1. Choose Option `1` (**Park Vehicle**).
-2. Select `1` for **Bike**, enter number `MH-12-BK-1111`.
-3. Choose `N` (use current entry time).
-4. **Expected Result**: System assigns slot `B-101`.
-5. Choose Option `3` (**View Parking Slot Statuses**).
-6. **Expected Result**: `B-101` shows status `OCCUPIED`.
+```text
+View Parking Slot Status
+```
 
-### Scenario 2: Test Fee Strategy & Vehicle Exit
-1. Choose Option `1` (**Park Vehicle**).
-2. Select `2` for **Car**, enter number `KA-01-CR-9999`.
-3. Choose `y` to simulate past entry time, enter `2` (entered 2 hours ago).
-4. **Expected Result**: Assigned slot `C-201`.
-5. Choose Option `2` (**Exit Vehicle & Calculate Fee**).
-6. Enter `KA-01-CR-9999`.
-7. **Expected Receipt**:
-   - Total Duration: ~120 minutes (2 hours).
-   - Rate: First 30 min free + 2 hours @ Rs. 20/hr = **Rs. 40.00**.
-   - Slot `C-201` is released back to `EMPTY`.
+The assigned slot should show as occupied.
 
-### Scenario 3: Test `ParkingFullException`
-1. Park a Bike in slot 1 (`MH-01-BK-0001` -> gets `B-101`).
-2. Park a second Bike (`MH-01-BK-0002` -> gets `B-102`).
-3. Attempt to park a third Bike (`MH-01-BK-0003`).
-4. **Expected Result**: `[PARKING FULL] No slots available for vehicle type: BIKE`.
+---
 
-### Scenario 4: Verify Database Persistence
-Open `psql` or `pgAdmin` and check logged records:
+### Test 3: Exit a Vehicle
 
-```sql
+1. Select **Exit Vehicle**.
+2. Enter the vehicle number.
+3. The application calculates the parking duration.
+4. The applicable parking fee is displayed.
+5. The parking slot becomes available again.
+
+---
+
+### Test 4: Full Parking Lot
+
+Park vehicles until the available slots are occupied.
+
+When no suitable slot is available, the application displays an appropriate message instead of assigning an unavailable slot.
+
+---
+
+### Test 5: Database Records
+
+You can verify the stored information using PostgreSQL:
+
+```sql id="5n0q3v"
 SELECT * FROM parking_slots;
+
 SELECT * FROM parking_records;
 ```
 
 ---
+
+## 🎯 Project Purpose
+
+This project was created as a practical Java application for learning and interview preparation.
+
+It focuses on building a small application that combines:
+
+* Object-oriented programming
+* Database operations
+* Basic business logic
+* Date and time calculations
+* Exception handling
+* Console-based interaction
+
+The project is intentionally kept as a simple standalone application rather than a large production system.
+
+---
+
+## 🔮 Possible Improvements
+
+Future versions could include:
+
+* Web-based interface
+* User authentication
+* Online payment support
+* Parking availability dashboard
+* Search and filtering
+* Daily/monthly parking reports
+* Automatic notifications
+* Better configuration management
+
+---
+
+## 👨‍💻 Author
+
+**Bhaskar**
+
+Java project developed for learning and interview preparation.
